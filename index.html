@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janggi de Cartas</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+    <!-- Pantalla de inicio -->
+    <section id="start-screen" class="start-screen">
+        <div class="start-card">
+        <h1>Janggi de Cartas</h1>
+        <p class="subtitle">Estrategia, programación y lectura de jugadas</p>
+
+        <div class="form-group">
+            <label for="mode-select">Modo de juego</label>
+            <select id="mode-select">
+            <option value="ai">1 Jugador (vs IA)</option>
+            <option value="local">2 Jugadores (Local)</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="difficulty-group">
+            <label for="difficulty-select">Dificultad de la IA</label>
+            <select id="difficulty-select">
+            <option value="1">1. Novato (Muy fácil)</option>
+            <option value="2">2. Aprendiz (Normal)</option>
+            <option value="3" selected>3. Estratega (Difícil)</option>
+            <option value="4">4. Maestro (Muy difícil)</option>
+            <option value="5">5. El Diablo (Experto)</option>
+            </select>
+        </div>
+
+        <button id="start-btn" class="start-btn">Empezar partida</button>
+        </div>
+    </section>
+
+    <!-- Pantalla de juego -->
+    <div id="game-screen" class="game-screen hidden">
+        <header>
+        <h1>Janggi de Cartas</h1>
+        <div id="status-bar">Preparando partida...</div>
+        <div class="controls">
+            <button id="menu-btn" class="secondary">Menú</button>
+            <button id="reset-btn">Reiniciar</button>
+        </div>
+        </header>
+
+        <main class="game-container">
+        <section class="player-panel" id="panel-p2">
+            <div class="panel-header">
+            <h2 id="p2-name">IA (Rojo)</h2>
+            </div>
+            <div id="p2-cards" class="card-row"></div>
+        </section>
+
+        <div id="board" class="board"></div>
+
+        <section class="player-panel" id="panel-p1">
+            <div class="panel-header">
+            <h2>Jugador 1 (Azul)</h2>
+            </div>
+            <div id="p1-cards" class="card-row"></div>
+        </section>
+        </main>
+    </div>
+
+    <!-- Botón flotante para volver al modal tras mirar el tablero -->
+    <button id="return-program-btn" class="floating-return hidden">
+        📋 Volver a programar cartas
+    </button>
+
+    <!-- Modal para programar cartas en secreto -->
+    <div id="program-modal" class="modal hidden">
+        <div class="modal-content">
+        <h2 id="modal-title">Programar cartas</h2>
+        <p id="modal-desc"></p>
+        <button id="peek-board-btn" class="secondary peek-btn">👁️ Ver tablero</button>
+        <div id="available-cards" class="card-grid"></div>
+        <h3>Orden seleccionado:</h3>
+        <div id="selected-order" class="selected-order"></div>
+        <div class="modal-actions">
+            <button id="clear-order-btn" class="secondary">Limpiar</button>
+            <button id="confirm-order-btn" disabled>Confirmar orden</button>
+        </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
